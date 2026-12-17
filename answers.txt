@@ -1,0 +1,31 @@
+# Answer the conceptual questions here
+Q1: Is there anything we need to know to get your code to work? If you did not get your code working or handed in an incomplete solution please let us know what you did complete (0-4 sentences)
+
+Q2: Why do we normalize our pixel values between 0-1? (1-3 sentences)
+A2: During backpropagation, the gradient with respect to a layer's weights is proportional to the input feeding that layer. 
+    If inputs are large  (raw pixels go up to 255), gradients computed from them are correspondingly large — producing bigger, more erratic weight updates, slower/less
+    stable convergence, and a higher risk of the kind of runaway gradient growth that destabilizes training. Keeping inputs small and on a
+    consistent scale ([0,1] or similar) keeps gradients well-behaved.
+
+Q3: Why do we use a bias vector in our forward pass? (1-3 sentences)
+A3: If bias is omitted, the graph of the function (decision boundary) always passes through the origin - it is dependent only on the input. 
+    Using a bias vector allows a model to shift its decision boundary in different directions. That change aids in better separation (classification) of data points.
+    The bias gives each class a baseline score that doesn't depend on the input, like a prior: how likely that class is before looking at the image. 
+    So the output isn't forced to 0 when the input is 0.
+
+Q4: Why do we separate the functions for the gradient descent update from the calculation of the gradient in back propagation? (2-4 sentences)
+A4: One obvious advantage of separating gradient calculation from the update is that it enhances the modularity of the implementation, and, consequently, two methods can be tested independently. 
+    More importantly, in a network with more layers, it allows us to compute gradients for each layer before updating anything. 
+    Additionally, we can change how we update weights and biases. For example, we can try different update algorithms and experiment with learning rate values.
+
+Q5: What are some qualities of MNIST that make it a “good” dataset for a classification problem? (2-3 sentences)
+A5: When using the MNIST dataset, there is no need to manually separate data into training and testing sets, resize images to fit the same scale, or label inputs—that has been done for you. 
+    Processing images of that size is not memory demanding. 
+    Moreover, images are handwritten by different people, and the overall distribution of 10 classes is balanced.
+
+Q6: Suppose you are an administrator of the NZ Health Service (CDHB or similar). What positive and/or negative effects would result from deploying an MNIST-trained neural network to recognize numerical codes on forms that are completed by hand by a patient when arriving for a health service appointment? (2-4 sentences)
+A6: Deploying an MNIST-trained neural network to recognize numerical codes on forms would almost eliminate the need to manually enter this information into a digital patient form,
+    and a medical receptionist could process more forms in the same time span. 
+    However, considering that the NN is not 100% accurate, a receptionist would have to verify that the numbers are correct before sending a patient to a health service appointment. 
+    Otherwise, wrong information in the patient record could lead to some undesirable consequences, such as a mix-up of patient forms. 
+    Additionally, if we consider the National Health Index, which is a combination of letters and digits, our NN would fail, and to make it fully functional, we would need to extend its ability to also recognize letters/symbols.
